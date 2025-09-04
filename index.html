@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Time Log</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="profile">
+      <div class="avatar"></div>
+      <div class="info">
+        <h3>Sample Name</h3>
+        <p>sample@sierrapacificagency.com</p>
+        <button class="logout">Logout</button>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <ul>
+        <li>Task Manager</li>
+        <li>Contact</li>
+        <li class="active">Time Log</li>
+        <li>Settings</li>
+      </ul>
+    </nav>
+
+    <div class="time-form">
+      <label>Started time: 00:00am</label>
+      <label>Date: MM/DD/YYYY</label>
+
+      <select id="task-select">
+        <option>Task</option>
+        <option>CHEAP1 CAP</option>
+        <option>CHEAP2 CAP</option>
+        <option>CHEAP3 CAP</option>
+      </select>
+
+      <select id="doctype-select">
+        <option>Doctype</option>
+        <option>SP QP</option>
+      </select>
+
+      <button id="start">Start</button>
+      <button id="stop">Stop</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <section class="log-section">
+      <h2>Today</h2>
+      <div class="card-row">
+        <!-- Task Cards -->
+        <div class="card">
+          <h3>CHEAP1 CAP</h3>
+          <p>SP QP</p>
+          <p>Time Started: 0:00hr</p>
+          <p>Time Ended: 0:00hr</p>
+          <p>Completion Time: 0:00hr</p>
+        </div>
+        <div class="card">
+          <h3>CHEAP2 CAP</h3>
+          <p>SP QP</p>
+          <p>Time Started: 0:00hr</p>
+          <p>Time Ended: 0:00hr</p>
+          <p>Completion Time: 0:00hr</p>
+        </div>
+        <div class="card">
+          <h3>CHEAP3 CAP</h3>
+          <p>SP QP</p>
+          <p>Time Started: 0:00hr</p>
+          <p>Time Ended: 0:00hr</p>
+          <p>Completion Time: 0:00hr</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="log-section">
+      <h2>Yesterday</h2>
+      <div class="card-row">
+        <!-- Cards again -->
+        <!-- Same cards structure -->
+      </div>
+    </section>
+
+    <section class="log-section">
+      <h2>09/02/2025</h2>
+      <div class="card-row">
+        <!-- Cards again -->
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
