@@ -1,120 +1,783 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
+/* ===============================
+   Sierra Pacific — Combined styles.css
+   =============================== */
+
+/* ---------- CSS Variables (merged) ---------- */
+:root{
+  /* From app layout */
+  --ink: #0e2240;
+  --muted: #7b8a9a;
+  --card-bg: #ffffff;
+  --line: #e2eaf4;
+  --accent: #1a3f8b;
+  --sidebar-top: #12355c;
+  --sidebar-bottom: #0a2542;
+  --text-on-blue: #e9f0f8;
+  --backdrop: rgba(8,18,36,.55);
+
+  /* From register page */
+  --bg: #f7f8fb;
+  --text: #0f172a;
+  --primary: #043064;
+  --primary-press: #043064;
+  --ring: 0 0 0 4px rgba(99,91,255,0.15);
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(2,6,23,0.06), 0 2px 10px rgba(2,6,23,0.04);
 }
 
-body {
-  background-color: #1e1e1e;
-  color: #000;
+/* ---------- Global Resets ---------- */
+*,
+*::before,
+*::after{ box-sizing: border-box; }
+html, body{ height:100%; }
+
+/* ---------- Global Body (App / Dashboard) ---------- */
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--ink);
+  background:#f5f7fb;
+  overflow-x:hidden;
 }
 
-.container {
-  display: flex;
-  height: 100vh;
+/* ==================================
+   TIME TRACKER / APP LAYOUT (global)
+   ================================== */
+
+/* Layout */
+.app{
+  display:grid;
+  grid-template-columns: 260px 1fr;   /* compact sidebar */
+  min-height:100vh;
 }
 
-/* Sidebar */
-.sidebar {
-  background: linear-gradient(to bottom, #0d3b66, #0a2a4a);
-  color: white;
-  width: 260px;
-  padding: 20px;
+/* Sidebar (NO top title) */
+.sidebar{
+  display:grid;
+  grid-template-rows: auto 1fr auto; /* profile, nav, controls */
+  gap:12px;
+  padding:14px;
+  color:var(--text-on-blue);
+  background:linear-gradient(180deg, var(--sidebar-top), var(--sidebar-bottom));
+  border-right:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+
+/* Profile */
+.profile-card{
+  background: rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  padding:12px;
+  display:grid;
+  justify-items:center;
+  gap:8px;
+}
+.avatar{
+  width:56px; height:56px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #cbd7ea 45%, #89a3c9 78%);
+  border: 2px solid rgba(255,255,255,.35);
+}
+.profile-name{ font-weight:700; font-size:15px; line-height:1.1; text-align:center; }
+.profile-email{
+  font-size:12px; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width:100%; text-align:center;
+}
+
+/* Buttons (global) */
+.btn{
+  font:inherit; border:0; border-radius:10px; padding:8px 12px; cursor:pointer;
+  transition: background .15s ease, color .15s ease, opacity .15s ease, box-shadow .15s ease;
+}
+.btn[disabled]{ opacity:.65; cursor:not-allowed; }
+
+.btn-logout{
+  background:#ffffff; color:#183b6a;
+  box-shadow:0 1px 0 rgba(0,0,0,.08), inset 0 -1px 0 rgba(0,0,0,.05);
+}
+
+/* Start/Stop visual states */
+.btn-start{
+  background:#ffffff; color:#1a3f8b;
+  box-shadow:0 1px 0 rgba(0,0,0,.08), inset 0 -1px 0 rgba(0,0,0,.05);
+}
+.btn-start[disabled]{ background:#cfd6df; color:#6a788c; }
+
+.btn-stop{ background:#cfd6df; color:#6a788c; }
+.btn-stop:not([disabled]){
+  background:#ffffff; color:#1a3f8b;
+  box-shadow:0 1px 0 rgba(0,0,0,.08), inset 0 -1px 0 rgba(0,0,0,.05);
+  cursor:pointer;
+}
+
+/* Nav */
+.nav{ overflow:auto; }
+.nav ul{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.nav-item{
+  display:grid; grid-template-columns: 20px 1fr; gap:8px; align-items:center;
+  padding:8px 10px; border-radius:10px; color:#deebff;
+}
+.nav-item:hover{ background:rgba(255,255,255,.10); }
+.nav-item.active{ background:rgba(26,63,139,.32); outline:1px solid rgba(26,63,139,.35); }
+.icon{ width:20px; height:20px; }
+.icon svg{ width:100%; height:100%; }
+
+/* Task Controls — sticky bottom */
+.task-controls{
+  position:sticky;
+  bottom:0;
+  background: linear-gradient(0deg, rgba(10,37,66,.92), rgba(10,37,66,.88));
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;
+  padding:10px;
+  display:grid;
+  gap:8px;
+  backdrop-filter: blur(2px);
+}
+.small-label{ font-size:12px; color:#e7eefb; }
+
+/* Old-look sidebar selects */
+.task-controls .select-wrap{ position:relative; }
+.task-controls .select-native{
+  appearance:none; height:44px; width:100%;
+  border-radius:10px; padding:0 36px 0 12px;
+  background: rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.25);
+  color:#f6fbff;
+  box-shadow:none;
+}
+.task-controls .select-native:focus{
+  outline:2px solid rgba(26,63,139,.45); outline-offset:1px;
+}
+.task-controls .select-native:disabled{
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.18);
+  color:#cfe0f5;
+  cursor:not-allowed;
+}
+.task-controls .select-wrap::after{
+  content:""; position:absolute; right:12px; top:50%;
+  width:0; height:0;
+  border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #f6fbff;
+  transform:translateY(-35%); pointer-events:none; opacity:.9;
+}
+.task-controls .select-wrap:has(.select-native:disabled)::after{ opacity:.4; }
+.task-controls .select-native option{ color:#0f274e; background:#ffffff; }
+
+/* Main content */
+.content{
+  height:100vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:#f6f8fd;
+}
+.container{
+  max-width:1200px; margin:0 auto; padding:16px; display:grid; gap:16px;
+}
+
+/* Sections */
+.task-section{
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  padding:12px; display:grid; grid-template-rows:auto 1fr;
+  min-height:220px; box-shadow:0 6px 18px rgba(12,26,48,.05);
+}
+.section-header{ display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:8px; margin-bottom:8px; }
+.section-header h2{ margin:0; font-size:16px; font-weight:800; color:#0f274e; }
+.scroll-hint{ font-size:12px; color:var(--muted); }
+
+/* Compact sections (filters/summary) */
+.task-section.compact{
+  display:block;
+  padding:10px 12px;
+  min-height:auto;
+}
+.task-section.compact .section-header{
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;
+}
+
+/* Toolbar (right-aligned & clickable) */
+.toolbar{
+  display:flex; justify-content:flex-end; align-items:center; gap:10px;
+  padding:6px 0 2px; position:relative; z-index:2;
+}
+.toolbar .input,
+.toolbar .select-native,
+.toolbar .btn{
+  height:36px; border-radius:10px; line-height:36px; padding:0 12px;
+}
+.toolbar .input{ border:1px solid #e5e7eb; }
+
+/* Secondary button */
+.btn-secondary{
+  background:#eef2f7; color:#17345f;
+  box-shadow:0 1px 0 rgba(0,0,0,.05) inset;
+}
+
+/* Horizontal scroll INSIDE only */
+.task-row{
+  display:flex; gap:12px;
+  overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
+  padding-bottom:2px;
+}
+.task-row::-webkit-scrollbar{ height:8px; }
+.task-row::-webkit-scrollbar-thumb{ background:#cfd8e6; border-radius:999px; }
+
+/* Cards */
+.task-card{
+  flex:0 0 auto;
+  min-width:260px; max-width:280px;
+  background:var(--card-bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  scroll-snap-align:start;
+  box-shadow:0 4px 14px rgba(18,38,63,.06);
+  transition: transform .08s ease, box-shadow .15s ease;
+  cursor:pointer;
+  position:relative;
+}
+
+/* Truncate values only on the DASHBOARD CARDS (not in the modal) */
+.task-card .meta dd{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Make the Note text on cards not bold */
+.task-card .meta dd .note-preview{ font-weight: 400; }
+
+/* In the VIEW MODAL, always wrap and never overflow horizontally */
+.modal-meta dd{
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
+}
+
+/* Cards: Note preview should not be bold */
+.task-card .meta dd.note-val { font-weight: 400; }
+
+/* View modal: Note should not be bold and should wrap nicely */
+#modal .modal-meta dd#modalNote {
+  font-weight: 400;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- Start modal: Note composer ----------------------------------- */
+#uiConfirm .note-wrap{ margin-top:12px; }
+#uiConfirm .note-label{ font-size:13px; color:#5b6c80; margin:0 0 6px; }
+#uiConfirm .note-area{ position:relative; }
+#uiConfirm .note-area textarea{
+  width:100%;
+  min-height:120px;
+  max-height:220px;
+  padding:12px 14px 22px;
+  border:1px dashed #e3eaf6;
+  background:#f7f9fe;
+  border-radius:10px;
+  resize:none;
+  outline:none;
+  line-height:1.45;
+  font-size:14px;
+  color:#0f274e;
+}
+#uiConfirm .note-area textarea:focus{
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+  background:#fff;
+}
+#uiConfirm .note-counter{
+  position:absolute; right:10px; bottom:8px;
+  font-size:12px; color:#7b8a9a;
+  user-select:none;
+}
+
+.task-card:hover{ transform:translateY(-1px); box-shadow:0 8px 18px rgba(18,38,63,.12); }
+.task-card h3{ margin:0 0 4px; font-size:14px; color:#0f274e; }
+.task-card .sub{ margin-bottom:6px; font-size:11px; color:#7b8a9a; }
+.meta{ margin:0; display:grid; gap:4px; }
+.meta div{ display:grid; grid-template-columns:1fr auto; gap:8px; padding:6px 8px; border-radius:8px; background:#f7f9fe; border:1px dashed #e3eaf6; }
+.meta dt{ font-size:11px; color:#5b6c80; font-weight:600; }
+.meta dd{ margin:0; font-size:11px; color:#0a1f38; font-weight:800; }
+
+/* Start dialog → Free form textarea */
+#uiConfirm textarea.input{
+  width:100%;
+  box-sizing:border-box;
+  resize:vertical;
+  min-height:88px;
+  max-height:220px;
+  height:120px;
+}
+
+/* Card actions */
+.card-actions{
+  position:absolute; top:6px; right:6px; display:flex; gap:6px;
+}
+.icon-btn{
+  width:28px; height:28px; border:1px solid rgba(0,0,0,.08); border-radius:8px;
+  background:#fff; display:grid; place-items:center; cursor:pointer;
+  font-size:14px; line-height:1;
+}
+.icon-btn:hover{ background:#f3f6fb; }
+
+/* Summary grid */
+.summary-grid{
+  display:grid; gap:10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.summary-grid .card{
+  background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px;
+  box-shadow:0 6px 18px rgba(12,26,48,.05);
+}
+.summary-grid .label{ font-size:12px; color:#5b6c80; }
+.summary-grid .value{ font-size:18px; font-weight:800; color:#0f274e; }
+
+/* Modal */
+.modal[hidden]{ display:none; }
+.modal{ position:fixed; inset:0; z-index:50; display:grid; place-items:center; }
+.modal-backdrop{ position:absolute; inset:0; background:var(--backdrop); backdrop-filter: blur(6px); }
+.modal-card{
+  position: relative;
+  width: min(1000px, 95vw);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 24px 60px rgba(6,18,40,.25);
+  overflow: hidden; /* outer stays fixed-height, inner scrolls */
+}
+.modal-close{ position:absolute; right:12px; top:8px; font-size:28px; border:0; background:transparent; cursor:pointer; }
+.modal h3{ margin:0 0 6px; font-size:20px; color:#0f274e; }
+.modal-sub{ font-size:12px; color:#7b8a9a; margin-bottom:10px; }
+.modal-meta{ margin:0; display:grid; gap:6px; }
+.modal-meta div{ display:grid; grid-template-columns:90px 1fr; padding:6px 8px; background:#f7f9fe; border-radius:8px; border:1px dashed #e3eaf6; }
+.modal-meta dt{ font-size:12px; color:#5b6c80; font-weight:600; }
+.modal-meta dd{ margin:0; font-size:13px; color:#0a1f38; font-weight:800; }
+body.modal-open{ overflow:hidden; }
+
+/* Height-based compression to always show Start/Stop */
+@media (max-height: 780px){
+  .profile-card{ padding:10px; gap:6px; }
+  .avatar{ width:52px; height:52px; }
+  .nav ul{ gap:4px; }
+  .nav-item{ padding:7px 8px; }
+  .task-controls{ padding:9px; }
+  .btn{ padding:7px 10px; }
+}
+@media (max-height: 680px){
+  .profile-name{ font-size:14px; }
+  .profile-email{ font-size:11px; }
+  .avatar{ width:48px; height:48px; }
 }
 
-.profile {
-  text-align: center;
+/* --- Sidebar nav: keep icon + label inline (no wrap) --- */
+.nav .nav-item{ display:block; }
+
+/* Links inside nav fully clickable & inherit color */
+.nav a,
+.nav .nav-link{
+  display:grid; grid-template-columns:20px 1fr; gap:8px; align-items:center;
+  color:inherit; text-decoration:none; width:100%;
+}
+.nav a:visited{ color:inherit; }
+.nav-item.active{ color:#ffffff; background:rgba(26,63,139,.32); outline:1px solid rgba(26,63,139,.35); }
+.nav-item:hover{ color:#ffffff; }
+
+/* Force Team Dashboard nav row/icon to match the 20px track exactly */
+.nav .team-link .nav-link{
+  display: grid !important;
+  grid-template-columns: 20px 1fr !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: auto !important;
+}
+.nav .team-link .icon{
+  width: 20px !important;
+  height: 20px !important;
+  display: grid !important;
+  place-items: center !important;
+}
+.nav .team-link .icon svg{
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  display: block !important;
+}
+.nav .team-link{ line-height: 1 !important; overflow: hidden !important; }
+
+/* Settings layout like dashboard */
+.section-actions { display:flex; gap:10px; align-items:center; }
+
+/* Global card look used here too */
+.card{
+  background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px;
+  box-shadow:0 6px 18px rgba(12,26,48,.05);
+}
+.card h3{ margin:0 0 8px; font-size:15px; color:#0f274e; }
+
+/* Grid of mini-cards */
+.settings-grid{
+  display:grid; gap:12px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.s-card{ display:grid; gap:10px; }
+
+/* Inputs unified with auth pages */
+.input{
+  height:44px; width:100%; border:1px solid #e5e7eb; border-radius:10px; padding:0 12px;
+  font-size:14px; background:#fff; outline:none; transition:border-color .15s, box-shadow .15s;
+}
+.input:focus{ border-color: var(--primary); box-shadow: var(--ring); }
+.input[disabled]{ background:#f8fafc; color:#64748b; cursor:not-allowed; }
+
+.select-native{
+  height:44px; width:100%; border:1px solid #e5e7eb; border-radius:10px; padding:0 36px 0 12px;
+  background:#fff; font-size:14px; color:#0f274e; outline:none; transition:border-color .15s, box-shadow .15s;
+}
+.select-native:focus{ border-color: var(--primary); box-shadow: var(--ring); }
+.select-native[disabled]{ background:#f8fafc; color:#64748b; cursor:not-allowed; }
+
+.label{ display:block; font-size:13px; color:#5b6c80; margin:0 0 6px; }
+.hint{ font-size:12px; color:#7b8a9a; }
+
+.btn-brand{
+  background: var(--primary);
+  color:#fff;
+  box-shadow: 0 6px 16px rgba(4,48,100,.25);
+}
+.btn-brand:active{ transform: translateY(1px); }
+
+/* === Unified modal theme (applies to Start + Logout) ====================== */
+.sp-modal .modal-card{
+  width:min(640px,92vw);
+  border-radius:16px;
+  padding:20px 24px;
 }
 
-.avatar {
-  width: 80px;
-  height: 80px;
-  background-color: #ccc;
-  border-radius: 50%;
-  margin: 0 auto 10px;
+/* Settings: space above the Edit Profile button */
+#profileAction { margin-top: 12px; }
+
+.sp-modal .modal-title{
+  margin:0 0 8px;
+  font-size:20px;
+  font-weight:800;
+  color:#0f274e;
+}
+.sp-modal .modal-body{
+  margin-bottom:14px;
+  font-size:14px;
+  color:#0f274e;
+  opacity:.88;
+}
+.sp-modal .kv{ margin-top:8px; display:grid; gap:8px; }
+.sp-modal .kv > div{
+  display:grid; grid-template-columns:100px 1fr; align-items:center;
+  background:#f7f9fe; border:1px dashed #e3eaf6; border-radius:10px; padding:8px 10px;
+}
+.sp-modal .kv dt{ font-size:12px; color:#5b6c80; font-weight:600; }
+.sp-modal .kv dd{ font-size:14px; color:#0f274e; font-weight:700; }
+.sp-modal .modal-actions{ margin-top:6px; display:flex; justify-content:flex-end; gap:10px; }
+
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 1px 0 rgba(0,0,0,.08), inset 0 -1px 0 rgba(0,0,0,.05);
+}
+.btn-primary[disabled]{ opacity:.6; }
+.btn-secondary{
+  background:#eef2f7;
+  color:#17345f;
+  box-shadow:0 1px 0 rgba(0,0,0,.05) inset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+  padding: 0 14px;
 }
 
-.logout {
-  background-color: white;
-  color: #0d3b66;
-  padding: 5px 10px;
-  border: none;
-  cursor: pointer;
-  margin-top: 10px;
+.modal-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+
+.toast-stack{
+  position:fixed; right:16px; bottom:16px; z-index:60;
+  display:grid; gap:8px;
+}
+.toast{
+  background:#0b1e38; color:#fff; border-radius:10px;
+  padding:10px 12px; box-shadow:0 8px 24px rgba(0,0,0,.2);
+  opacity:.98; transform:translateY(0);
+  transition:opacity .25s, transform .25s;
+  font-size:14px;
+}
+.toast--ok{ background:#065f46; }
+.toast--error{ background:#b91c1c; }
+.toast--hide{ opacity:0; transform:translateY(8px); }
+
+/* Team Dashboard: vertical users list should stretch full width */
+.task-row.stack{
+  display:flex; flex-direction:column; gap:12px; overflow:visible; align-items:stretch;
+}
+.task-row.stack .task-card{
+  flex:1 1 auto;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
 }
 
-.menu ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 40px;
+/* Team Dashboard – compact horizontal stats */
+.summary-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:8px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:var(--card-muted,rgba(0,0,0,0.03));
+  border:1px dashed rgba(0,0,0,0.08);
 }
-
-.menu li {
-  margin: 20px 0;
-  cursor: pointer;
+.summary-row .stat{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:6px 10px; border-radius:8px;
+  background:rgba(255,255,255,0.65);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,0.05);
+  font-size:13px; line-height:1.2;
 }
+.summary-row .stat .k{ opacity:.65; }
+.summary-row .stat .v{ font-weight:600; }
+.summary-row .stat.ok .v{ color:#1b7f3b; }
 
-.menu .active {
-  background-color: #123c64;
-  padding: 8px;
-  border-radius: 5px;
-}
+/* hidden by default, JS will set inline display when allowed */
+.nav .team-link { display: none; }
+body.role-admin  .nav .team-link,
+body.role-manager .nav .team-link { display: block; }
 
-/* Timer Form */
-.time-form {
-  margin-top: auto;
-}
+/* =========================
+   Team Dashboard user modal – SCROLLABLE rows
+   ========================= */
 
-.time-form label {
-  display: block;
-  margin: 10px 0 5px;
-  font-size: 0.85em;
-}
-
-.time-form select, .time-form button {
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 10px;
-  border: none;
-  border-radius: 5px;
-}
-
-#start {
-  background-color: #1b9e77;
-  color: white;
-}
-
-#stop {
-  background-color: #d9534f;
-  color: white;
-}
-
-/* Main Content */
-.content {
-  flex-grow: 1;
-  padding: 30px;
-  background-color: #f5f5f5;
-  overflow-y: auto;
-}
-
-.log-section {
-  margin-bottom: 40px;
-}
-
-.card-row {
+#userModal .modal-card{
+  width: min(1000px, 95vw);
+  height: 86vh !important;
   display: flex;
-  gap: 20px;
-  margin-top: 15px;
+  flex-direction: column;
+  overflow: hidden; /* outer doesn't scroll */
 }
 
-.card {
-  background-color: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  width: 250px;
+/* --- FIX: show a real, visible horizontal scrollbar in the Team Dashboard modal --- */
+#userModal .um-scroll{
+  overflow-y: auto;
+  overflow-x: hidden;            /* keep vertical-only here */
+  scrollbar-gutter: stable both-edges;
 }
+
+/* group spacing */
+#userModal #umTasks .day-group{
+  margin: 0 0 12px;
+}
+
+/* card sizing inside modal rows */
+#userModal #umTasks .task-card{
+  flex: 0 0 260px;
+  max-width: 260px;
+
+}
+
+/* tables (if any) scroll inside modal body */
+#userModal .um-scroll table{
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* nicer scrollbars for the modal body */
+#userModal .um-scroll::-webkit-scrollbar{ width: 10px; height: 10px; }
+#userModal .um-scroll::-webkit-scrollbar-thumb{ background:#cfd8e6; border-radius: 999px; }
+
+@media (max-width: 640px){
+  #userModal .modal-card{ width:95vw; height:92vh !important; }
+}
+
+/* Show the native scrollbar on each day-row in the team modal */
+#userModal #umTasks .day-row{
+  display: flex;
+  gap: 12px;
+  margin: 0;                       /* not negative, so the bar isn’t clipped */
+  padding: 0 12px 12px;            /* space for the bar */
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+/* Make it visible (override the old “height:0”) */
+#userModal #umTasks .day-row::-webkit-scrollbar{ height: 10px !important; }
+#userModal #umTasks .day-row{ scrollbar-width: thin; } /* Firefox */
+#userModal #umTasks .day-row::-webkit-scrollbar-thumb{
+  background:#cfd8e6; border-radius:999px;
+}
+
+/* If the old fake linked bar gets inserted, hide it */
+#userModal .day-hbar{ display:none !important; }
+
+#editTaskModal .row--id{ display:none; }
+
+/* =======================
+   Toasts (stack + card)
+   ======================= */
+.toast-stack{
+  position: fixed;
+  right: 18px;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+.toast{
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: 420px;
+  background: #0f274e;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15,39,78,.24), 0 2px 6px rgba(15,39,78,.18);
+  padding: 12px 16px 10px 48px;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(-6px);
+  opacity: 0;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.toast--show{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast::before{
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #18b87a; /* ok */
+}
+
+.toast--error::before{ background: #e74c3c; }
+.toast--info::before{ background: #4f86ff; }
+
+.toast__title{
+  font-weight: 800;
+  margin: 0 22px 2px 0;
+  line-height: 1.2;
+  font-size: 14px;
+}
+
+.toast__msg{
+  font-size: 13px;
+  opacity: .95;
+}
+
+
+.toast__progress{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: rgba(255,255,255,.15);
+}
+.toast__progress > span{
+  display: block; height: 100%;
+  width: 0%;
+  background: rgba(255,255,255,.7);
+  transition: width linear;
+}
+
+/* Optional: modal toast overlay to block UI briefly */
+.toast-overlay{
+  position: fixed; inset: 0;
+  background: rgba(15,39,78,.28);
+  backdrop-filter: blur(1px);
+  z-index: 1099;
+}
+
+/* =======================
+   Pretty confirm modal
+   (reuses your .modal base)
+   ======================= */
+#uiConfirm .modal-card{
+  max-width: 520px;
+}
+#uiConfirm .modal-card::before{
+  content: "";
+  position: absolute;
+  left: 18px; top: 18px;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: #4f86ff;
+  opacity: .18;
+}
+#uiConfirm .modal-card h3{
+  display: flex; align-items: center; gap: 8px;
+}
+#uiConfirm .modal-card h3::before{
+  content: "";
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #4f86ff;
+  display: inline-block;
+}
+
+
+/* Avatar (logo) — simple thin border */
+.sidebar .card .avatar,
+.profile .avatar,
+.profile-card .avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e5e7eb url('asset/sp-latest-logo.jpg?v=1') center/cover no-repeat;
+
+  /* Thin border (tweak to 1px if you want even slimmer) */
+  border: 2px solid #fff;
+
+  /* Optional soft drop shadow (no white ring) */
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.12);
+
+  /* Space between logo and name */
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px){
+  .sidebar .card .avatar,
+  .profile .avatar,
+  .profile-card .avatar { width: 84px; height: 84px; }
+}
+
+
+/* Modal edit card sizing + layout */
+.modal-card.edit-card { width: min(640px, 96vw); }
+.modal-card.edit-card .field { margin-bottom: 12px; }
+.modal-card.edit-card .row--2col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
+}
+@media (max-width: 720px){ .modal-card.edit-card .row--2col { grid-template-columns: 1fr; } }
+.modal-card.edit-card .actions { display:flex; gap:10px; justify-content:flex-end; margin-top: 16px; }
+
+/* status pill colors */
+.summary-row .stat.status .v{ font-weight:700; }
+.summary-row .stat.status.status--working .v{ color:#166534; } /* green */
+.summary-row .stat.status.status--online  .v{ color:#1d4ed8; } /* blue  */
+.summary-row .stat.status.status--idle    .v{ color:#b45309; } /* amber */
+.summary-row .stat.status.status--offline .v{ color:#6b7280; } /* gray  */
+

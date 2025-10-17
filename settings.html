@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="profile-card">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="profile-name"></div>
+        <div class="profile-email" title="sample@sierrapacificagency.com"></div>
+        <button class="btn btn-logout" type="button">Logout</button>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+  <ul>
+    <li class="nav-item">
+      <a class="nav-link" href="dashboard.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 11l3 3L22 4l-2-2-8 8-3-3-2 2zm-5 9h16v-2H4v2zm0-6h10v-2H4v2zm0-6h6V6H4v2z"/>
+          </svg>
+        </span>
+        <span>Task Manager</span>
+      </a>
+    </li>
+
+<li class="nav-item team-link" style="display:none">
+  <a class="nav-link" href="team-dashboard.php" data-nav="team-dashboard" aria-hidden="true">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2C5.67 13 1 14.17 1 16.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.96 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+      </svg>
+    </span>
+    <span>Team Dashboard</span>
+  </a>
+</li>
+
+
+    <li class="nav-item">
+      <a class="nav-link" href="settings.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94a7.97 7.97 0 000-1.88l2.03-1.58-1.92-3.32-2.39.97a7.96 7.96 0 00-1.63-.95l-.36-2.54h-3.84l-.36-2.54a7.96 7.96 0 00-1.63.95l-2.39-.97-1.92 3.32 2.03 1.58a7.97 7.97 0 000 1.88l-2.03 1.58 1.92 3.32 2.39-.97 1.63.95.36 2.54h3.84l.36-2.54c.58-.24 1.13-.56 1.63-.95l2.39.97 1.92-3.32-2.03-1.58zM12 15.5A3.5 3.5 0 1112 8a3.5 3.5 0 010 7.5z"/>
+          </svg>
+        </span>
+        <span>Settings</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+     <!-- Sticky Task Controls -->
+<div class="task-controls">
+  <div class="small-label">Started time: <strong>00:00am</strong></div>
+  <div class="small-label">Date: <strong>MM/DD/YYYY</strong></div>
+
+  <!-- TEAM (formerly Doctype) -->
+  <div class="select-wrap">
+    <select id="doctypeSelect" class="select-native">
+      <option value="">TEAM</option>
+      <option value="Ops Admin">OA / OBA</option>
+      <option value="Ops Service">Ops Service</option>
+      <option value="Accounting">Accounting</option>
+      <option value="Media">Media</option>
+    </select>
+  </div>
+
+  <!-- TASK (depends on TEAM) -->
+  <div class="select-wrap">
+    <select id="taskSelect" class="select-native" disabled>
+      <option value="">TASK</option>
+    </select>
+  </div>
+
+  <button class="btn btn-start" type="button">Start</button>
+  <button class="btn btn-stop" type="button" disabled>Stop</button>
+</div>
+
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <section class="task-section">
+          <header class="section-header">
+            <h2>Settings</h2>
+            <div class="scroll-hint">Profile & preferences</div>
+          </header>
+
+          <div class="card">
+            <h3>Profile</h3>
+
+            <div class="field">
+              <label class="label">Name</label>
+              <input class="input" type="text" id="setName" value="" disabled />
+            </div>
+
+            <div class="field">
+              <label class="label">Email (read-only)</label>
+              <input class="input" type="email" id="setEmail" value="" disabled />
+            </div>
+
+            <h3 style="margin-top:12px">Password</h3>
+            <div class="field">
+              <label class="label">Current Password</label>
+              <input class="input" type="password" id="currPass" disabled />
+            </div>
+            <div class="field">
+              <label class="label">New Password</label>
+              <input class="input" type="password" id="newPass" disabled />
+            </div>
+
+            <h3 style="margin-top:12px">Preferences</h3>
+            <div class="field">
+              <label class="label">Time format</label>
+              <select class="select-native" id="timeFmt" disabled>
+                <option value="24">24-hour</option>
+                <option value="12">12-hour</option>
+              </select>
+            </div>
+
+            <button class="btn" type="button" id="profileAction" data-mode="view">Edit Profile</button>
+            <div id="msgProfile"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+<script src="app.js?v=106"></script>
+
+</body>
+</html>

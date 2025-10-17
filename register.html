@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Same tokens & component styles as the Sign In card */
+    :root{
+      --bg:#ffffff;          /* page background = white */
+      --card-bg:#ffffff;     /* card background also white */
+      --text:#043064;        /* main text color */
+      --muted:#6b7280;       /* muted gray for labels/subtitles */
+      --primary:#043064;     /* primary accent color */
+      --primary-press:#03234a; /* darker shade for pressed state */
+      --ring:0 0 0 4px rgba(4,48,100,.25);
+      --radius:16px;
+      --shadow:0 10px 25px rgba(2,6,23,.06), 0 2px 10px rgba(2,6,23,.04);
+      --line:#e5e7eb;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg)
+    }
+    .page{min-height:100%;display:grid;place-items:center;padding:24px}
+    .card{
+      width:100%;max-width:420px;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:32px 34px
+    }
+    .card__title{
+      margin:0 0 6px;font-size:28px;line-height:1.2;
+      font-weight:700;text-align:center;color:var(--text)
+    }
+    .card__subtitle{
+      margin:0 0 20px;color:var(--muted);
+      font-size:14px;text-align:center
+    }
+    .field{margin:14px 0 16px}
+    .label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    .input{
+      width:100%;height:44px;border:1px solid var(--line);
+      border-radius:10px;padding:0 12px;font-size:14px;
+      outline:none;background:#fff;
+      transition:border-color .15s,box-shadow .15s
+    }
+    .input:focus{border-color:var(--primary);box-shadow:var(--ring)}
+    .input-group{position:relative;display:flex;align-items:center}
+    .input--with-btn{padding-right:44px}
+    .ghost-btn{
+      position:absolute;right:6px;top:50%;transform:translateY(-50%);
+      height:32px;width:32px;border:none;background:transparent;
+      border-radius:8px;display:grid;place-items:center;
+      cursor:pointer;color:#6b7280
+    }
+    .ghost-btn:hover{background:#f1f5f9}
+    .icon{width:20px;height:20px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
+    .link{color:var(--primary);text-decoration:none;font-size:14px}
+    .link:hover{text-decoration:underline}
+    .btn{
+      width:100%;height:44px;border:none;border-radius:10px;
+      background:var(--primary);color:#fff;font-weight:600;
+      font-size:15px;cursor:pointer;
+      transition:transform .02s,background .15s,box-shadow .15s;
+      box-shadow:0 6px 16px rgba(4,48,100,.3)
+    }
+    .btn:active{transform:translateY(1px);background:var(--primary-press)}
+    .footnote{margin:14px 0 0;text-align:center;color:#4b5563;font-size:14px}
+    @media (max-width:480px){
+      .card{padding:26px 22px}.card__title{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="register-title">
+      <h1 id="register-title" class="card__title">Sierra Pacific</h1>
+      <p class="card__subtitle">Create your account to access your dashboard</p>
+
+      <form class="form" action="" method="POST" novalidate>
+        <input type="hidden" name="csrf" id="csrf">
+
+        <div class="field">
+          <label for="fullname" class="label">Full Name</label>
+          <input id="fullname" name="fullname" type="text" class="input" placeholder="Neil Miclat" required>
+        </div>
+
+        <div class="field">
+          <label for="email" class="label">Email Address</label>
+          <input id="email" name="email" type="email" class="input" placeholder="you@sierrapacificagency.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password" class="label">Password</label>
+          <div class="input-group">
+            <input id="password" name="password" type="password" class="input input--with-btn" placeholder="••••••••" required>
+            <button type="button" class="ghost-btn" aria-label="Show password" id="togglePwd">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.6"></path>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Register</button>
+
+        <p class="footnote">
+          Already have an account? <a class="link" href="index.html">Sign in</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Toggle password visibility
+    const toggle = document.getElementById('togglePwd');
+    const pwd = document.getElementById('password');
+    toggle.addEventListener('click', () => {
+      const showing = pwd.type === 'text';
+      pwd.type = showing ? 'password' : 'text';
+      toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+
+    // CSRF
+    (async () => {
+      try{
+        const r = await fetch('csrf_token.php',{credentials:'same-origin'});
+        const {csrf} = await r.json();
+        document.getElementById('csrf').value = csrf;
+      }catch(e){}
+    })();
+
+    // Submit (AJAX) — keep UX in-card, and cache for sidebar hydration
+    document.querySelector('.form').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const name  = fd.get('fullname');
+      const email = fd.get('email');
+
+      const r = await fetch('auth/register.php', { method:'POST', body: fd, credentials: 'same-origin' });
+      if (r.ok) {
+        try {
+          const cached = JSON.parse(localStorage.getItem('sp_user') || '{}');
+          localStorage.setItem('sp_user', JSON.stringify({ ...cached, name, email }));
+        } catch {}
+        location.href = 'dashboard.html';
+      } else {
+        alert(await r.text());
+      }
+    });
+  </script>
+</body>
+</html>
